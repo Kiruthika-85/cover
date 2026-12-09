@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dreaming in Pixels</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #080f27;
+            padding: 20px;
+        }
+
+        /* BOOK COVER */
+        .book {
+            width: 390px;
+            height: 590px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 5px;
+
+            background:
+                radial-gradient(circle at 20% 20%,
+                    rgba(125, 143, 201, 0.35), transparent 30%),
+                radial-gradient(circle at 80% 55%,
+                    rgba(94, 104, 177, 0.3), transparent 35%),
+                linear-gradient(
+                    160deg,
+                    #101b40,
+                    #192b57,
+                    #263b70,
+                    #111b3b
+                );
+
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+        }
+
+        /* GLOWING MOON */
+        .moon {
+            position: absolute;
+            top: 65px;
+            right: 65px;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+
+            background: #fff1cf;
+
+            box-shadow:
+                0 0 15px #fff1cf,
+                0 0 35px rgba(255, 241, 207, 0.7),
+                0 0 65px rgba(255, 241, 207, 0.3);
+        }
+
+        /* MOON SHADOW */
+        .moon::after {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 22px;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #192b57;
+        }
+
+        /* STARS */
+        .star {
+            position: absolute;
+            color: #fff5d9;
+            text-shadow: 0 0 10px #fff;
+            z-index: 1;
+        }
+
+        .s1 { top: 40px; left: 45px; font-size: 18px; }
+        .s2 { top: 125px; left: 90px; font-size: 13px; }
+        .s3 { top: 190px; right: 45px; font-size: 20px; }
+        .s4 { top: 235px; left: 38px; font-size: 15px; }
+        .s5 { top: 330px; right: 55px; font-size: 14px; }
+        .s6 { top: 390px; left: 55px; font-size: 20px; }
+        .s7 { top: 470px; right: 90px; font-size: 16px; }
+        .s8 { top: 90px; left: 190px; font-size: 12px; }
+        .s9 { top: 290px; left: 300px; font-size: 12px; }
+        .s10 { top: 510px; left: 100px; font-size: 13px; }
+
+        /* SMALL STAR DOTS */
+        .dot {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 7px #ffffff;
+        }
+
+        .d1 { top: 75px; left: 140px; }
+        .d2 { top: 155px; right: 130px; }
+        .d3 { top: 270px; left: 80px; }
+        .d4 { top: 355px; left: 250px; }
+        .d5 { top: 435px; right: 40px; }
+        .d6 { top: 180px; left: 260px; }
+        .d7 { top: 500px; left: 280px; }
+        .d8 { top: 45px; right: 150px; }
+
+        /* CLOUDS */
+        .cloud {
+            position: absolute;
+            width: 140px;
+            height: 35px;
+            border-radius: 50px;
+            background: rgba(125, 146, 190, 0.22);
+            filter: blur(8px);
+        }
+
+        .cloud1 {
+            bottom: 90px;
+            left: -20px;
+        }
+
+        .cloud2 {
+            bottom: 65px;
+            right: -20px;
+            width: 180px;
+        }
+
+        .cloud3 {
+            bottom: 130px;
+            left: 120px;
+            width: 160px;
+            opacity: 0.6;
+        }
+
+        /* BORDER */
+        .border {
+            position: absolute;
+            inset: 17px;
+            border: 1px solid rgba(226, 226, 255, 0.6);
+            z-index: 2;
+        }
+
+        /* TOP TEXT */
+        .top-text {
+            position: absolute;
+            top: 65px;
+            width: 100%;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            line-height: 2;
+            color: #e0e8ff;
+            z-index: 3;
+        }
+
+        /* MAIN CONTENT */
+        .content {
+            position: absolute;
+            top: 27%;
+            width: 100%;
+            text-align: center;
+            padding: 15px;
+            z-index: 3;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 49px;
+            font-style: italic;
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: 1px;
+            color: #fffaf0;
+
+            text-shadow:
+                0 0 10px rgba(255,255,255,0.5),
+                2px 3px 15px rgba(0,0,0,0.6);
+        }
+
+        /* DIVIDER */
+        .divider {
+            margin: 22px auto;
+            font-size: 20px;
+            letter-spacing: 5px;
+            color: #f9e4b8;
+            text-shadow: 0 0 12px #ffffff;
+        }
+
+        /* SUBTITLE */
+        .subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            line-height: 2.2;
+            letter-spacing: 2px;
+            color: #dce6ff;
+        }
+
+        /* DESCRIPTION */
+        .description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            letter-spacing: 2px;
+            line-height: 2;
+            color: #e6e9ff;
+        }
+
+        /* BOTTOM STARS */
+        .bottom-stars {
+            position: absolute;
+            bottom: 95px;
+            width: 100%;
+            text-align: center;
+            font-size: 23px;
+            letter-spacing: 7px;
+            color: #ffe8b9;
+            text-shadow:
+                0 0 10px #fff,
+                0 0 25px #a9c8ff;
+            z-index: 3;
+        }
+
+        /* AUTHOR */
+        .author {
+            position: absolute;
+            bottom: 37px;
+            right: 35px;
+            text-align: right;
+            z-index: 3;
+        }
+
+        .author p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: #cddcff;
+            margin-bottom: 5px;
+        }
+
+        .author h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: #fff5df;
+            text-shadow: 0 0 10px #9dafff;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="book">
+
+        <!-- MOON -->
+        <div class="moon"></div>
+
+        <!-- STARS -->
+        <span class="star s1">✦</span>
+        <span class="star s2">✧</span>
+        <span class="star s3">✦</span>
+        <span class="star s4">✧</span>
+        <span class="star s5">✦</span>
+        <span class="star s6">✧</span>
+        <span class="star s7">✦</span>
+        <span class="star s8">✧</span>
+        <span class="star s9">✦</span>
+        <span class="star s10">✧</span>
+
+        <!-- SMALL STAR DOTS -->
+        <div class="dot d1"></div>
+        <div class="dot d2"></div>
+        <div class="dot d3"></div>
+        <div class="dot d4"></div>
+        <div class="dot d5"></div>
+        <div class="dot d6"></div>
+        <div class="dot d7"></div>
+        <div class="dot d8"></div>
+
+        <!-- DREAMY CLOUDS -->
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+
+        <!-- BORDER -->
+        <div class="border"></div>
+
+        <!-- TOP TEXT -->
+        <div class="top-text">
+            WHERE CREATIVITY MEETS CODE<br>
+            AND IDEAS BECOME REALITY
+        </div>
+
+        <!-- TITLE -->
+        <div class="content">
+
+            <h1>
+                Dreaming<br>
+                in Pixels
+            </h1>
+
+            <div class="divider">
+                ✧ ── ✦ ── ✧
+            </div>
+
+            <p class="subtitle">
+                EXPLORING THE CREATIVE WORLD<br>
+                OF WEB DEVELOPMENT
+            </p>
+
+            <div class="divider">
+                ⋆｡°✩
+            </div>
+
+            <p class="description">
+                A CREATIVE JOURNEY INTO TECHNOLOGY
+            </p>
+
+        </div>
+
+        <!-- BOTTOM STARS -->
+        <div class="bottom-stars">
+            ✧ ⋆ ✦ ⋆ ✧ ⋆ ✦
+        </div>
+
+        <!-- AUTHOR NAME -->
+        <div class="author">
+            <p>WRITTEN BY</p>
+            <h2>KIRUTHIKA</h2>
+        </div>
+
+    </div>
+
+</body>
+</html>
